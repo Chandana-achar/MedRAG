@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MedRAG - Project Documentation</title>
+<style>
+@media print {
+    body { margin: 0; }
+    .page-break { page-break-before: always; }
+    @page { margin: 2cm; size: A4; }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #1a1a2e;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #ffffff;
+}
+
+h1 {
+    color: #0066b2;
+    font-size: 26px;
+    border-bottom: 3px solid #00a8e8;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    page-break-after: avoid;
+}
+
+h2 {
+    color: #004c8c;
+    font-size: 20px;
+    border-bottom: 2px solid #cce5ff;
+    padding-bottom: 6px;
+    margin-top: 30px;
+    page-break-after: avoid;
+}
+
+h3 {
+    color: #003366;
+    font-size: 16px;
+    margin-top: 24px;
+    page-break-after: avoid;
+}
+
+h4 {
+    color: #444;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+p { margin: 8px 0; }
+
+a { color: #0066b2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+    background: #f0f4f8;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9em;
+    color: #c7254e;
+}
+
+pre {
+    background: #f5f7fa;
+    border: 1px solid #dde3ea;
+    border-left: 4px solid #00a8e8;
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.85em;
+    line-height: 1.5;
+    page-break-inside: avoid;
+}
+
+pre code {
+    background: none;
+    color: #2d3748;
+    padding: 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 0.9em;
+    page-break-inside: avoid;
+}
+
+th {
+    background: #0077b6;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+}
+
+tr:nth-child(even) { background: #f8f9fa; }
+tr:hover { background: #e8f4fd; }
+
+blockquote {
+    border-left: 4px solid #00a8e8;
+    margin: 16px 0;
+    padding: 12px 20px;
+    background: #f0f7ff;
+    border-radius: 0 6px 6px 0;
+    color: #444;
+}
+
+blockquote p { margin: 4px 0; }
+
+ul, ol {
+    margin: 8px 0;
+    padding-left: 24px;
+}
+
+li { margin: 4px 0; }
+
+hr {
+    border: none;
+    border-top: 2px solid #dee2e6;
+    margin: 24px 0;
+}
+
+/* Title page styling */
+.title-page {
+    text-align: center;
+    padding: 80px 0 40px;
+}
+
+.title-page h1 {
+    font-size: 42px;
+    color: #0066b2;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.title-page .subtitle {
+    font-size: 18px;
+    color: #555;
+    margin: 15px 0;
+}
+
+.title-page .tech-stack {
+    font-size: 13px;
+    color: #888;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+.title-page .divider {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, #0066b2, #00a8e8);
+    margin: 30px auto;
+    border-radius: 2px;
+}
+
+/* Alert boxes */
+.alert {
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 16px 0;
+    page-break-inside: avoid;
+}
+
+.alert-note { background: #e8f4fd; border-left: 4px solid #0077b6; }
+.alert-tip { background: #e8faf0; border-left: 4px solid #10b981; }
+.alert-important { background: #fff8e8; border-left: 4px solid #f59e0b; }
+.alert-warning { background: #fff4e5; border-left: 4px solid #f97316; }
+.alert-caution { background: #fef2f2; border-left: 4px solid #ef4444; }
+
+.alert-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+/* Math formulas */
+.formula {
+    background: #f8f9fa;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-align: center;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.1em;
+    margin: 12px 0;
+}
+
+/* Footer */
+.doc-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #dee2e6;
+    text-align: center;
+    color: #888;
+    font-size: 0.85em;
+    font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<div class="title-page">
+    <h1 style="font-size:42px; border:none;">MedRAG</h1>
+    <p class="subtitle">An Agent-Based Hybrid RAG System for<br>Exploring Healthcare Research Papers</p>
+    <div class="divider"></div>
+    <p class="tech-stack">Built with Streamlit &nbsp;|&nbsp; FAISS + BM25 &nbsp;|&nbsp; LLaMA 3 via Groq &nbsp;|&nbsp; Python 3.11</p>
+    <p style="color:#999; font-size:13px; margin-top:40px;">Complete Project Documentation<br>November 2026</p>
+</div>
+
+<hr>
+
+<blockquote>
+<p><strong>MedRAG: An Agent-Based Hybrid RAG System for Exploring Healthcare Research Papers</strong></p>
+<p>Built with Streamlit · FAISS + BM25 · LLaMA 3 via Groq · Python 3.11</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-project-overview">Project Overview</a></li>
+<li><a href="#2-architecture--file-structure">Architecture &amp; File Structure</a></li>
+<li><a href="#3-complete-pipeline-workflow">Complete Pipeline Workflow</a></li>
+<li><a href="#4-all-12-agents--detailed">All 12 Agents — Detailed</a></li>
+<li><a href="#5-core-modules">Core Modules</a></li>
+<li><a href="#6-authentication--user-management">Authentication &amp; User Management</a></li>
+<li><a href="#7-database-schema">Database Schema</a></li>
+<li><a href="#8-groq-api-key-rotation-system">Groq API Key Rotation System</a></li>
+<li><a href="#9-ui-views--pages">UI Views &amp; Pages</a></li>
+<li><a href="#10-developer-portal">Developer Portal</a></li>
+<li><a href="#11-styling--dark-mode-theme">Styling &amp; Dark Mode Theme</a></li>
+<li><a href="#12-evaluation-system">Evaluation System</a></li>
+<li><a href="#13-configuration-reference">Configuration Reference</a></li>
+<li><a href="#14-technology-stack">Technology Stack</a></li>
+</ol>
+<hr />
+<h2 id="1-project-overview">1. Project Overview</h2>
+<p>MedRAG is a <strong>multi-agent Retrieval-Augmented Generation (RAG)</strong> system designed for healthcare research paper analysis. It allows researchers to:</p>
+<ul>
+<li><strong>Upload</strong> multiple PDF research papers</li>
+<li><strong>Ask questions</strong> and get evidence-grounded answers with inline citations</li>
+<li><strong>Summarize</strong> individual papers with structured breakdowns</li>
+<li><strong>Compare</strong> multiple papers across dimensions (methodology, results, datasets)</li>
+<li><strong>Visualize</strong> knowledge graphs showing entity relationships</li>
+<li><strong>Detect research gaps</strong> via clustering analysis</li>
+<li><strong>Track citations</strong> with a formal bibliography system</li>
+</ul>
+<p>The system uses <strong>12 specialized AI agents</strong> coordinated by a central orchestrator, combining <strong>semantic search (FAISS)</strong>, <strong>keyword search (BM25)</strong>, and <strong>LLM generation (Groq API)</strong> in a hybrid retrieval pipeline.</p>
+<hr />
+<h2 id="2-architecture-file-structure">2. Architecture &amp; File Structure</h2>
+<pre><code>Major_project/
+├── app.py                          # Main Streamlit entry point
+├── database.py                     # SQLite DB (users, developers, activity logs)
+├── evaluate.py                     # Automated evaluation pipeline
+├── requirements.txt                # Python dependencies
+├── .env                            # API keys &amp; environment variables
+├── .streamlit/config.toml          # Streamlit theme &amp; server config
+│
+├── core/                           # Core infrastructure
+│   ├── config.py                   # Pydantic settings from .env
+│   ├── models.py                   # All data models (20+ dataclasses)
+│   ├── orchestrator.py             # Central pipeline controller
+│   └── groq_pool.py                # Multi-key API rotation pool
+│
+├── agents/
+│   ├── ingestion/                  # Document processing pipeline
+│   │   ├── parsing_agent.py        # PDF → text extraction (PyMuPDF)
+│   │   ├── chunking_agent.py       # Text → 512-token chunks
+│   │   └── indexing_agent.py       # Chunks → FAISS + BM25 indexes
+│   │
+│   ├── retrieval/                  # Query &amp; search pipeline
+│   │   ├── query_classifier.py     # Intent classification (4 types)
+│   │   └── retrieval_agent.py      # Hybrid search with RRF fusion
+│   │
+│   ├── analysis/                   # Analysis &amp; generation
+│   │   ├── extraction_agent.py     # Entity extraction (regex + LLM)
+│   │   ├── gap_detection.py        # K-Means clustering for research gaps
+│   │   └── llm_generator.py        # Response generation (4 templates)
+│   │
+│   └── synthesis/                  # Post-processing &amp; visualization
+│       ├── citation_agent.py       # Citation registry + claim attribution
+│       ├── validation_agent.py     # Faithfulness validation
+│       ├── knowledge_graph.py      # Triple extraction → NetworkX graph
+│       └── visualization.py        # Plotly chart generation
+│
+├── ui/                             # Streamlit UI views
+│   ├── styles.py                   # Global CSS dark theme (500 lines)
+│   ├── sidebar.py                  # Sidebar: upload, agents, stats
+│   ├── auth_view.py                # Login/signup authentication
+│   ├── chat_view.py                # Research Chat (Q&amp;A)
+│   ├── summary_view.py             # Paper summarization
+│   ├── compare_view.py             # Multi-paper comparison
+│   ├── citation_view.py            # Citation registry &amp; bibliography
+│   ├── graph_view.py               # Interactive knowledge graph
+│   ├── analytics_view.py           # Analytics dashboard &amp; gap analysis
+│   ├── about_developers_view.py    # Team member profiles
+│   └── developer_view.py           # Admin portal (dev-only)
+│
+└── data/                           # Runtime data (auto-created)
+    ├── medrag.db                   # SQLite database
+    ├── uploads/                    # Uploaded PDFs
+    ├── parsed/                     # Extracted text
+    ├── chunks/                     # Chunk data
+    ├── indexes/                    # FAISS + BM25 indexes
+    ├── graphs/                     # Knowledge graph (GraphML)
+    └── dev_photos/                 # Developer profile pictures
+</code></pre>
+<div class="alert alert-note"><div class="alert-title">NOTE</div><p><br />
+Total codebase: <strong>37 Python files</strong>, ~200KB of source code (excluding venv and data).</p></div>
+<hr />
+<h2 id="3-complete-pipeline-workflow">3. Complete Pipeline Workflow</h2>
+<blockquote>
+<p><strong>[Diagram]</strong> See the Markdown version for interactive Mermaid diagrams.</p>
+</blockquote>
+<h3 id="pipeline-details">Pipeline Details</h3>
+<table>
+<thead>
+<tr>
+<th>Pipeline</th>
+<th>Trigger</th>
+<th>Steps</th>
+<th>LLM Calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ingestion</strong></td>
+<td>"Process Documents" button</td>
+<td>Parse → Register → Chunk → Index</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Query (Answer)</strong></td>
+<td>Chat input</td>
+<td>Classify → Retrieve → Extract → Generate → Validate → Attribute</td>
+<td>~15-20</td>
+</tr>
+<tr>
+<td><strong>Query (Compare)</strong></td>
+<td>Compare tab</td>
+<td>Same + diversification step</td>
+<td>~15-20</td>
+</tr>
+<tr>
+<td><strong>Query (Summarize)</strong></td>
+<td>Summary tab</td>
+<td>Same pipeline with summarize intent</td>
+<td>~15-20</td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>Analytics tab</td>
+<td>Gap detection + KG extraction</td>
+<td>1 per chunk (up to 20)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-all-12-agents-detailed">4. All 12 Agents — Detailed</h2>
+<h3 id="agent-1-parser-agent">Agent 1: Parser Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/ingestion/parsing_agent.py">parsing_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Extract clean text and metadata from PDF files</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td>PDF file path</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>Document</code> (full_text, per-page text, DocumentMetadata)</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>PyMuPDF (fitz)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None — purely rule-based</td>
+</tr>
+<tr>
+<td><strong>Key Methods</strong></td>
+<td><code>parse()</code>, <code>_clean_page()</code>, <code>_extract_metadata()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it works:</strong> Opens PDF with PyMuPDF, extracts text page-by-page, removes headers/footers/page numbers via regex. Extracts metadata including title (from PDF metadata or first line of first page), authors (from zone between title and abstract using heuristics), DOI, year, journal, volume, issue, pages, and URL via regex patterns.</p>
+<hr />
+<h3 id="agent-2-chunker-agent">Agent 2: Chunker Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/ingestion/chunking_agent.py">chunking_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Split documents into overlapping token chunks</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>Document</code></td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>list[Chunk]</code></td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>NLTK (sentence tokenizer)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Key Methods</strong></td>
+<td><code>chunk()</code>, <code>_slide_back()</code>, <code>_force_split()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it works:</strong> Sentence-tokenizes the full text, then accumulates sentences until hitting the 512-token budget. Emits a chunk and slides back 64 tokens of overlap for context continuity. Handles extremely long sentences via word-level force splitting. Tracks character offsets to map chunks back to page numbers.</p>
+<hr />
+<h3 id="agent-3-indexer-agent">Agent 3: Indexer Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/ingestion/indexing_agent.py">indexing_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Build dual semantic + keyword search indexes</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>list[Chunk]</code></td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>FAISS index + BM25 index (persisted to disk)</td>
+</tr>
+<tr>
+<td><strong>Libraries</strong></td>
+<td>sentence-transformers, faiss-cpu, rank-bm25</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None (uses local embedding model)</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td><code>data/indexes/faiss.index</code>, <code>bm25.pkl</code>, <code>chunk_meta.json</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it works:</strong> Encodes all chunks using <code>all-MiniLM-L6-v2</code> SentenceTransformer (384-dim embeddings), builds FAISS <code>IndexFlatIP</code> (inner product for cosine similarity on normalized vectors), and builds BM25Okapi index with stop-word removal. All persisted to disk for reload.</p>
+<hr />
+<h3 id="agent-4-query-classifier">Agent 4: Query Classifier</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/retrieval/query_classifier.py">query_classifier.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Classify user queries into intent categories</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td>Raw query string</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>ClassifiedQuery</code> (intent, entities, refined_query)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>1 call (temperature=0.1, max_tokens=300)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four Intent Types:</strong><br />
+| Intent | Triggers |<br />
+|--------|----------|<br />
+| <code>ANSWER</code> | Direct questions, "what is", "how does" |<br />
+| <code>COMPARE</code> | "compare", "versus", "difference between" |<br />
+| <code>GAP_ANALYSIS</code> | "gap", "missing", "limitation", "future" |<br />
+| <code>SUMMARIZE</code> | "summarize", "overview", "key findings" |</p>
+<p><strong>Fallback:</strong> If LLM classification fails, uses regex-based keyword matching as a rule-based fallback.</p>
+<hr />
+<h3 id="agent-5-retrieval-agent">Agent 5: Retrieval Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/retrieval/retrieval_agent.py">retrieval_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Hybrid search combining semantic + keyword results</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>ClassifiedQuery</code></td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>list[SearchResult]</code> (ranked by RRF score)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reciprocal Rank Fusion (RRF) Formula:</strong></p>
+<p><div class="formula">Score}(d) = frac{w_s}{k + rank}_s(d)} + frac{w_k}{k + rank}_k(d)}</div></p>
+<p>where <code>k = 60</code> (smoothing constant)</p>
+<p><strong>Intent-Aware Weighting:</strong><br />
+| Intent | Semantic Weight | Keyword Weight |<br />
+|--------|----------------|----------------|<br />
+| ANSWER | 0.50 | 0.50 |<br />
+| COMPARE | 0.60 | 0.40 |<br />
+| GAP_ANALYSIS | 0.70 | 0.30 |<br />
+| SUMMARIZE | 0.55 | 0.45 |</p>
+<hr />
+<h3 id="agent-6-extraction-agent">Agent 6: Extraction Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/analysis/extraction_agent.py">extraction_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Extract structured entities from text chunks</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>Chunk</code> or <code>list[Chunk]</code></td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>list[ExtractedEntity]</code></td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>1 call per chunk (temperature=0.1, max_tokens=1000)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two-tier extraction:</strong><br />
+1. <strong>Tier 1 — Regex:</strong> Patterns for metrics (accuracy, F1, AUC, precision, recall), hardware (NVIDIA GPUs, TPUs), training time, datasets (MIMIC, ImageNet, CIFAR, etc.)<br />
+2. <strong>Tier 2 — LLM:</strong> Catches entities regex missed, returns JSON with entity_type, name, value, context</p>
+<p><strong>Entity types:</strong> <code>dataset</code>, <code>metric</code>, <code>hardware</code>, <code>method</code></p>
+<hr />
+<h3 id="agent-7-llm-generator">Agent 7: LLM Generator</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/analysis/llm_generator.py">llm_generator.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Generate context-grounded responses with intent-specific templates</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>ClassifiedQuery</code>, <code>list[SearchResult]</code></td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>GeneratedResponse</code> (answer, reasoning_steps, confidence)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>1 main call (temperature from settings)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four Response Templates:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Output Structure</th>
+<th>Max Chars</th>
+<th>Max Chunks</th>
+<th>Max Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ANSWER</code></td>
+<td>Direct answer + evidence + caveats</td>
+<td>10,000</td>
+<td>7</td>
+<td>4,096</td>
+</tr>
+<tr>
+<td><code>COMPARE</code></td>
+<td>2-3 markdown comparison tables + narrative</td>
+<td>16,000</td>
+<td>12</td>
+<td>6,144</td>
+</tr>
+<tr>
+<td><code>GAP_ANALYSIS</code></td>
+<td>Covered areas + gaps + contradictions + future</td>
+<td>12,000</td>
+<td>8</td>
+<td>4,096</td>
+</tr>
+<tr>
+<td><code>SUMMARIZE</code></td>
+<td>Executive Summary + Contributions + Methods + Results + Limitations</td>
+<td>14,000</td>
+<td>10</td>
+<td>5,120</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context building:</strong> Assembles source-annotated context with document metadata headers from the citation registry, enabling author attribution in generated responses.</p>
+<hr />
+<h3 id="agent-8-validation-agent">Agent 8: Validation Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/synthesis/validation_agent.py">validation_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Validate answers for faithfulness against source material</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td>Answer text, search results, base confidence</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>ValidationReport</code> (faithfulness_score, claims analysis, reflection)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>N+2 calls (1 decompose + N verify + 1 reflect)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three-step validation:</strong><br />
+1. <strong>Decompose:</strong> Split answer into atomic claims (JSON array)<br />
+2. <strong>Verify:</strong> Check each claim against source context (true/false per claim)<br />
+3. <strong>Self-Reflect:</strong> Review for logical errors, contradictions (confidence adjustment -0.3 to 0.0)</p>
+<p><strong>Final Confidence Formula:</strong></p>
+<p><div class="formula">Confidence} = 0.6 × faithfulness} + 0.4 × (base_confidence} + adjustment})</div></p>
+<hr />
+<h3 id="agent-9-citation-agent-3-sub-components">Agent 9: Citation Agent (3 sub-components)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/synthesis/citation_agent.py">citation_agent.py</a></td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Largest agent file (28KB, ~700 lines)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="9a-citationregistry">9a. CitationRegistry</h4>
+<ul>
+<li>Assigns stable, monotonically increasing reference numbers [1], [2], [3]... to documents</li>
+<li>Session-level (stored in <code>st.session_state</code>)</li>
+<li>Methods: <code>register()</code>, <code>get_all()</code>, <code>format_citation_label()</code>, <code>format_citation_text()</code> (IEEE-style)</li>
+</ul>
+<h4 id="9b-claimattributor">9b. ClaimAttributor</h4>
+<ul>
+<li>Decomposes LLM answers into atomic claims</li>
+<li>Verifies each claim against source chunks (supported/partially/not_supported/insufficient)</li>
+<li>Injects inline <code>[N]</code> citation markers into the answer</li>
+<li><strong>LLM Calls:</strong> 3 types — decompose (1), verify (1 per claim), inject citations (1)</li>
+</ul>
+<h4 id="9c-citationformatter">9c. CitationFormatter</h4>
+<ul>
+<li>Renders attribution results as styled HTML</li>
+<li>Color-coded claim status: green (supported), yellow (partial), red (unsupported), gray (insufficient)</li>
+<li>Renders formatted reference list with DOI/URL links</li>
+</ul>
+<hr />
+<h3 id="agent-10-knowledge-graph-agent">Agent 10: Knowledge Graph Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/synthesis/knowledge_graph.py">knowledge_graph.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Extract (Subject, Predicate, Object) triples, build graph</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td><code>list[Chunk]</code> (first 20 chunks)</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>list[Triple]</code>, <code>nx.DiGraph</code> (saved as GraphML)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>1 per chunk (with 0.5s delay for rate limiting)</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>NetworkX, streamlit-agraph</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Node Type Color Scheme:</strong><br />
+| Type | Color |<br />
+|------|-------|<br />
+| Paper | <code>#3B82F6</code> (blue) |<br />
+| Method | <code>#06B6D4</code> (cyan) |<br />
+| Dataset | <code>#10B981</code> (emerald) |<br />
+| Metric | <code>#F59E0B</code> (amber) |<br />
+| Result | <code>#EC4899</code> (pink) |</p>
+<hr />
+<h3 id="agent-11-gap-detection-agent">Agent 11: Gap Detection Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/analysis/gap_detection.py">gap_detection.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Identify research gaps via K-Means clustering</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td>Chunk embeddings (N×384), chunk IDs, texts</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td><code>GapReport</code> (clusters, gaps, optimal_k, silhouette_score)</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>scikit-learn (KMeans, silhouette_score)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three gap types detected:</strong><br />
+1. <strong>Sparse clusters</strong> — density &lt; 0.7× average → under-explored topics<br />
+2. <strong>Niche clusters</strong> — size &lt; 0.4× average but coherent → specialized niches<br />
+3. <strong>Inter-cluster voids</strong> — centroid distance &gt; 1.3× median → unexplored territory between topics</p>
+<hr />
+<h3 id="agent-12-visualization-agent">Agent 12: Visualization Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/agents/synthesis/visualization.py">visualization.py</a></td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Generate Plotly charts for analytics</td>
+</tr>
+<tr>
+<td><strong>Input</strong></td>
+<td>Entities, embeddings, GapReport</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>Plotly <code>go.Figure</code> objects</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td>Plotly, pandas, UMAP (optional, PCA fallback)</td>
+</tr>
+<tr>
+<td><strong>LLM Calls</strong></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Charts generated:</strong><br />
+- Metrics comparison table<br />
+- Dataset usage distribution (bar)<br />
+- Method frequency (horizontal bar, top 15)<br />
+- UMAP/PCA cluster scatter plot (2D, color-coded)<br />
+- Gap summary chart (dual-axis: cluster sizes + density)</p>
+<hr />
+<h2 id="5-core-modules">5. Core Modules</h2>
+<h3 id="51-orchestrator-orchestratorpy">5.1 Orchestrator (<a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/core/orchestrator.py">orchestrator.py</a>)</h3>
+<p>The central controller that chains all agents. Three main methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Pipeline</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ingest(file_paths)</code></td>
+<td>Ingestion</td>
+<td>Parse → Register → Chunk → Index</td>
+</tr>
+<tr>
+<td><code>query(query_text, ...)</code></td>
+<td>Query</td>
+<td>Classify → Retrieve → Extract → Generate → Validate → Attribute</td>
+</tr>
+<tr>
+<td><code>analyze()</code></td>
+<td>Analysis</td>
+<td>Gap Detection + Knowledge Graph</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key behavior for COMPARE queries:</strong> The <code>_diversify_results()</code> method ensures round-robin multi-document coverage — at least <code>max(2, final_k/num_docs)</code> chunks per document, then fills remaining slots by score. This prevents one dominant paper from overshadowing others in comparisons.</p>
+<h3 id="52-data-models-modelspy">5.2 Data Models (<a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/core/models.py">models.py</a>)</h3>
+<p>All 20+ Pydantic <code>BaseModel</code> classes shared across the system:</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ingestion</strong></td>
+<td><code>DocumentMetadata</code>, <code>Document</code>, <code>Chunk</code></td>
+</tr>
+<tr>
+<td><strong>Retrieval</strong></td>
+<td><code>QueryIntent</code> (Enum), <code>ClassifiedQuery</code>, <code>SearchResult</code></td>
+</tr>
+<tr>
+<td><strong>Analysis</strong></td>
+<td><code>ExtractedEntity</code>, <code>ReasoningStep</code>, <code>GeneratedResponse</code>, <code>ClusterInfo</code>, <code>GapReport</code></td>
+</tr>
+<tr>
+<td><strong>Synthesis</strong></td>
+<td><code>Triple</code>, <code>ValidationReport</code></td>
+</tr>
+<tr>
+<td><strong>Citations</strong></td>
+<td><code>BibliographicMetadata</code>, <code>CitationEntry</code>, <code>EvidenceStatus</code> (Enum), <code>ClaimAttribution</code>, <code>AttributionReport</code></td>
+</tr>
+<tr>
+<td><strong>UI</strong></td>
+<td><code>AgentState</code> (Enum: IDLE/RUNNING/DONE/ERROR), <code>AgentStatus</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-authentication-user-management">6. Authentication &amp; User Management</h2>
+<h3 id="loginsignup-flow">Login/Signup Flow</h3>
+<blockquote>
+<p><strong>[Diagram]</strong> See the Markdown version for interactive Mermaid diagrams.</p>
+</blockquote>
+<h3 id="authentication-details">Authentication Details</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Password Hashing</strong></td>
+<td>bcrypt with auto-generated salt (<code>bcrypt.hashpw</code> + <code>bcrypt.gensalt()</code>)</td>
+</tr>
+<tr>
+<td><strong>Session Management</strong></td>
+<td><code>st.session_state["authenticated_user"]</code> stores user dict (id, name, email, role, created_at)</td>
+</tr>
+<tr>
+<td><strong>Signup Validation</strong></td>
+<td>Non-empty fields, valid email (regex), min 6-character password</td>
+</tr>
+<tr>
+<td><strong>User Roles</strong></td>
+<td>"Student" (default) or "Researcher" (chosen at signup)</td>
+</tr>
+<tr>
+<td><strong>Developer Accounts</strong></td>
+<td>Pre-seeded in DB with password <code>admin@123</code>, checked via <code>is_developer(email)</code></td>
+</tr>
+<tr>
+<td><strong>Logout</strong></td>
+<td>Clears all <code>st.session_state</code> and reruns</td>
+</tr>
+<tr>
+<td><strong>Remember Me / Forgot Password</strong></td>
+<td>UI placeholders only — not functional</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user-roles-access">User Roles &amp; Access</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Student</th>
+<th>Researcher</th>
+<th>Developer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload &amp; Process Papers</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Chat (Q&amp;A)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Summary, Compare, Citations</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Knowledge Graph</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Analytics &amp; Gap Detection</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>About Developers</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Developer Portal</strong></td>
+<td>❌</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-database-schema">7. Database Schema</h2>
+<p><strong>Database:</strong> SQLite at <code>data/medrag.db</code></p>
+<h3 id="table-users">Table: <code>users</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INTEGER</td>
+<td>PK AUTOINCREMENT</td>
+<td>User ID</td>
+</tr>
+<tr>
+<td>name</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>Full name</td>
+</tr>
+<tr>
+<td>email</td>
+<td>TEXT</td>
+<td>NOT NULL UNIQUE</td>
+<td>Email address</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>bcrypt hash (UTF-8 string)</td>
+</tr>
+<tr>
+<td>role</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT 'Student'</td>
+<td>"Student" or "Researcher"</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>ISO 8601 timestamp</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-developers">Table: <code>developers</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INTEGER</td>
+<td>PK AUTOINCREMENT</td>
+<td>Developer ID</td>
+</tr>
+<tr>
+<td>dev_name</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>Developer name</td>
+</tr>
+<tr>
+<td>email</td>
+<td>TEXT</td>
+<td>NOT NULL UNIQUE</td>
+<td>Email address</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>bcrypt hash</td>
+</tr>
+<tr>
+<td>dev_role</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT 'Developer'</td>
+<td>e.g., "Lead AI &amp; RAG Architect"</td>
+</tr>
+<tr>
+<td>access_level</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT 'admin'</td>
+<td>Always 'admin' for seeded devs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-activity_logs">Table: <code>activity_logs</code></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Constraints</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>INTEGER</td>
+<td>PK AUTOINCREMENT</td>
+<td>Log ID</td>
+</tr>
+<tr>
+<td>user_id</td>
+<td>INTEGER</td>
+<td>NOT NULL, FK→users(id)</td>
+<td>Who triggered it</td>
+</tr>
+<tr>
+<td>agent_name</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>Which agent was invoked</td>
+</tr>
+<tr>
+<td>query_text</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT ''</td>
+<td>User's query</td>
+</tr>
+<tr>
+<td>description</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT ''</td>
+<td>Activity description</td>
+</tr>
+<tr>
+<td>papers_referenced</td>
+<td>TEXT</td>
+<td>NOT NULL DEFAULT ''</td>
+<td>Paper filenames</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>TEXT</td>
+<td>NOT NULL</td>
+<td>ISO 8601 timestamp</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pre-seeded-developer-accounts-4">Pre-seeded Developer Accounts (4)</h3>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Role</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chandana B</strong></td>
+<td>Lead AI &amp; RAG Architect</td>
+<td>chandanaachar2006@gmail.com</td>
+</tr>
+<tr>
+<td><strong>Bindu D</strong></td>
+<td>Backend &amp; Database Engineer</td>
+<td>bindudevaraj117@gmail.com</td>
+</tr>
+<tr>
+<td><strong>Anushree Raj S R</strong></td>
+<td>Full-Stack &amp; UI/UX Specialist</td>
+<td>anushreemeera866@gmail.com</td>
+</tr>
+<tr>
+<td><strong>Sharanya K</strong></td>
+<td>Evaluation &amp; Citation Specialist</td>
+<td>sharanyaacharya1410@gmail.com</td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-important"><div class="alert-title">IMPORTANT</div><p><br />
+All developer accounts are seeded with password <strong><code>admin@123</code></strong> and are also inserted into the <code>users</code> table with "Researcher" role for normal login.</p></div>
+<hr />
+<h2 id="8-groq-api-key-rotation-system">8. Groq API Key Rotation System</h2>
+<h3 id="how-it-works">How It Works</h3>
+<blockquote>
+<p><strong>[Diagram]</strong> See the Markdown version for interactive Mermaid diagrams.</p>
+</blockquote>
+<h3 id="configuration-env">Configuration (<a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/.env">.env</a>)</h3>
+<pre><code class="language-env">GROQ_API_KEY=gsk_...      # Primary key
+GROQ_API_KEY_2=gsk_...    # Fallback key 2
+GROQ_API_KEY_3=gsk_...    # Fallback key 3
+GROQ_API_KEY_4=gsk_...    # Fallback key 4
+</code></pre>
+<h3 id="retry-strategy">Retry Strategy</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>429 Rate Limit</strong></td>
+<td>Immediately rotate to next API key</td>
+</tr>
+<tr>
+<td><strong>500/502/503/504 Server Error</strong></td>
+<td>Exponential backoff (1s, 2s, 4s... up to 30s max) + jitter, then retry</td>
+</tr>
+<tr>
+<td><strong>Timeout / Network Error</strong></td>
+<td>Same backoff + retry</td>
+</tr>
+<tr>
+<td><strong>401 Auth Error</strong></td>
+<td>Raise immediately (non-retryable)</td>
+</tr>
+<tr>
+<td><strong>413 Request Too Large</strong></td>
+<td>Raise immediately (non-retryable)</td>
+</tr>
+<tr>
+<td><strong>Token Limit Exceeded</strong></td>
+<td>Raise immediately (non-retryable)</td>
+</tr>
+<tr>
+<td><strong>All keys × 3 retries exhausted</strong></td>
+<td>Raise last error</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Max total attempts:</strong> <code>num_keys × 3</code> = up to <strong>12 attempts</strong> with 4 keys</p>
+<h3 id="metrics-collection">Metrics Collection</h3>
+<p>Every API call records <code>LLMCallMetrics</code>:<br />
+- Model name, latency (ms), input/output/total tokens<br />
+- Number of retries, error list, success/failure<br />
+- Aggregated into summary stats (avg/min/max latency, total tokens)<br />
+- History capped at 100 recent calls</p>
+<h3 id="free-tier-limits">Free Tier Limits</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Groq Free Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokens Per Day (TPD)</td>
+<td>200,000 per key</td>
+</tr>
+<tr>
+<td>Requests Per Minute</td>
+<td>~30</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><code>openai/gpt-oss-120b</code></td>
+</tr>
+</tbody>
+</table>
+<div class="alert alert-tip"><div class="alert-title">TIP</div><p><br />
+With 4 keys, you get <strong>800,000 TPD total</strong>. Create keys at <a href="https://console.groq.com/keys">console.groq.com/keys</a>. After changing keys in <code>.env</code>, <strong>restart the Streamlit server</strong> (settings are cached with <code>@lru_cache</code>).</p></div>
+<hr />
+<h2 id="9-ui-views-pages">9. UI Views &amp; Pages</h2>
+<h3 id="navigation-bar">Navigation Bar</h3>
+<p>Custom button-based navigation (not Streamlit tabs) with 8 pages:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tab Label</th>
+<th>View Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><strong>Chat</strong></td>
+<td><code>render_chat_view()</code></td>
+<td>Conversational Q&amp;A with papers</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Summary</strong></td>
+<td><code>render_summary_view()</code></td>
+<td>Structured paper summaries</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Compare</strong></td>
+<td><code>render_compare_view()</code></td>
+<td>Multi-paper comparison tables</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Citations</strong></td>
+<td><code>render_citation_view()</code></td>
+<td>Citation registry &amp; bibliography</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Knowledge Graph</strong></td>
+<td><code>render_graph_view()</code></td>
+<td>Interactive entity graph</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Analytics</strong></td>
+<td><code>render_analytics_view()</code></td>
+<td>Charts, metrics, gap analysis</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>About Developers</strong></td>
+<td><code>render_about_developers_view()</code></td>
+<td>Team profile cards</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Developer Portal</strong></td>
+<td><code>render_developer_view()</code></td>
+<td>Admin dashboard (devs only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="91-chat-view">9.1 Chat View</h3>
+<ul>
+<li>Chat-style interface with <code>st.chat_input</code> and <code>st.chat_message</code> bubbles</li>
+<li>Shows: Answer text, Reasoning Trace (expandable), Sources (expandable with chunk details), References</li>
+<li>Source citations are color-coded: <strong>hybrid</strong> = cyan, <strong>semantic</strong> = green, <strong>keyword</strong> = yellow</li>
+<li>Handles HTTP 413 (request too large) and 401 (auth) errors specifically</li>
+<li>Logs activity to database as "Q&amp;A Agent"</li>
+</ul>
+<h3 id="92-summary-view">9.2 Summary View</h3>
+<ul>
+<li>Single paper → direct summary generation</li>
+<li>Multiple papers → paper selection dashboard with numbered cards → individual summaries</li>
+<li>Paper header card shows citation label [N], title, authors, year</li>
+<li>Structured output: Executive Summary, Key Contributions, Methodology, Results, Limitations</li>
+</ul>
+<h3 id="93-compare-view">9.3 Compare View</h3>
+<ul>
+<li>Text input for comparison focus (e.g., "Compare methodologies and results")</li>
+<li>Auto-prepends "Compare:" to queries if not already present</li>
+<li>Outputs markdown comparison tables + narrative analysis</li>
+</ul>
+<h3 id="94-citations-view">9.4 Citations View</h3>
+<ul>
+<li><strong>Stats row:</strong> Registered Papers, Papers with DOI, Papers with Year</li>
+<li><strong>Document Cards:</strong> Per-paper metadata (citation label, title, authors, journal, year, DOI, URL)</li>
+<li><strong>Formatted Bibliography:</strong> IEEE-style reference list with clickable DOI/URL links</li>
+</ul>
+<h3 id="95-knowledge-graph-view">9.5 Knowledge Graph View</h3>
+<ul>
+<li>Interactive graph using <code>streamlit-agraph</code> library</li>
+<li>Stats: Nodes, Edges, Types, Relations</li>
+<li>Node type filtering via multiselect</li>
+<li>Color-coded legend for entity types</li>
+<li>Most connected entities list (top 5 by degree)</li>
+<li>Fallback to text-based display if agraph not installed</li>
+</ul>
+<h3 id="96-analytics-view">9.6 Analytics View</h3>
+<ul>
+<li><strong>Overview metrics:</strong> Unique Datasets, Metrics, Methods, Hardware</li>
+<li><strong>3 sub-tabs:</strong></li>
+<li>Comparisons: Plotly metrics table</li>
+<li>Distributions: Dataset usage + method frequency charts</li>
+<li>Gap Analysis: Cluster scatter plot, gap descriptions, cluster themes</li>
+</ul>
+<h3 id="97-sidebar">9.7 Sidebar</h3>
+<ul>
+<li><strong>Logo:</strong> "MEDRAG" with subtitle "Healthcare Research Intelligence"</li>
+<li><strong>User Profile:</strong> Avatar, name, role badge, logout button</li>
+<li><strong>Upload Papers:</strong> Multi-file PDF uploader (200MB limit)</li>
+<li><strong>Process Documents:</strong> Button triggers ingestion pipeline</li>
+<li><strong>Agent Status Grid:</strong> 12 agents with real-time status dots (idle/running/done/error)</li>
+<li><strong>Corpus Stats:</strong> Documents, Chunks, Entities counts</li>
+<li><strong>Settings:</strong> Top-K, RRF-K sliders, model info display</li>
+</ul>
+<hr />
+<h2 id="10-developer-portal">10. Developer Portal</h2>
+<div class="alert alert-important"><div class="alert-title">IMPORTANT</div><p><br />
+Access restricted to developer accounts only (checked via <code>is_developer(email)</code> against the <code>developers</code> table).</p></div>
+<h3 id="portal-features">Portal Features</h3>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Registered Users</strong></td>
+<td>Searchable/filterable table of all users (ID, Name, Email, Role, Joined), CSV export</td>
+</tr>
+<tr>
+<td><strong>Agent Usage Logs</strong></td>
+<td>Filterable activity log table (Log ID, User Name, Role, Agent Used, Query, Description, Papers, Timestamp), multi-filter by Agent &amp; Role, CSV export</td>
+</tr>
+<tr>
+<td><strong>Developer Team Roster</strong></td>
+<td>Cards for each developer with name, role badge (color-coded), email, access level (Full Admin)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="portal-metrics-dashboard">Portal Metrics Dashboard</h3>
+<ul>
+<li><strong>Registered Users</strong> count (with Student/Researcher breakdown)</li>
+<li><strong>Developer Accounts</strong> count</li>
+<li><strong>Agent Executions</strong> total (from activity_logs table)</li>
+</ul>
+<hr />
+<h2 id="11-styling-dark-mode-theme">11. Styling &amp; Dark Mode Theme</h2>
+<h3 id="design-tokens-css-variables">Design Tokens (CSS Variables)</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg-main</code></td>
+<td><code>#0E1117</code></td>
+<td>App background</td>
+</tr>
+<tr>
+<td><code>--bg-card</code></td>
+<td><code>#1A1C23</code></td>
+<td>Card/panel surfaces</td>
+</tr>
+<tr>
+<td><code>--bg-card-hover</code></td>
+<td><code>#22252E</code></td>
+<td>Card hover state</td>
+</tr>
+<tr>
+<td><code>--cyan</code></td>
+<td><code>#00D2FF</code></td>
+<td>Primary accent color</td>
+</tr>
+<tr>
+<td><code>--green</code></td>
+<td><code>#34D399</code></td>
+<td>Success, semantic search</td>
+</tr>
+<tr>
+<td><code>--yellow</code></td>
+<td><code>#FBBF24</code></td>
+<td>Warning, keyword search</td>
+</tr>
+<tr>
+<td><code>--red</code></td>
+<td><code>#F87171</code></td>
+<td>Error, unsupported claims</td>
+</tr>
+<tr>
+<td><code>--text-primary</code></td>
+<td><code>#FAFAFA</code></td>
+<td>Main text</td>
+</tr>
+<tr>
+<td><code>--text-secondary</code></td>
+<td><code>#A0AEC0</code></td>
+<td>Secondary text</td>
+</tr>
+<tr>
+<td><code>--text-muted</code></td>
+<td><code>#64748B</code></td>
+<td>Muted/disabled text</td>
+</tr>
+<tr>
+<td><code>--border</code></td>
+<td><code>#2D3748</code></td>
+<td>Card borders</td>
+</tr>
+</tbody>
+</table>
+<h3 id="key-css-classes">Key CSS Classes</h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.glass-panel</code> / <code>.glass-panel-cyan</code></td>
+<td>Card containers with borders</td>
+</tr>
+<tr>
+<td><code>.metric-card</code> / <code>.metric-value</code></td>
+<td>Stat display cards</td>
+</tr>
+<tr>
+<td><code>.agent-grid</code> / <code>.agent-pill</code> / <code>.agent-dot</code></td>
+<td>Sidebar agent status grid</td>
+</tr>
+<tr>
+<td><code>.dot-idle</code> / <code>.running</code> / <code>.done</code> / <code>.error</code></td>
+<td>Agent status dot colors</td>
+</tr>
+<tr>
+<td><code>.citation-ref</code></td>
+<td>Inline citation styling (cyan, bold)</td>
+</tr>
+<tr>
+<td><code>.reference-list</code></td>
+<td>Bibliography formatting</td>
+</tr>
+<tr>
+<td><code>.section-label</code></td>
+<td>Uppercase section headers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="streamlit-config-configtoml">Streamlit Config (<a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/.streamlit/config.toml">config.toml</a>)</h3>
+<pre><code class="language-toml">[theme]
+primaryColor = &quot;#00D2FF&quot;
+backgroundColor = &quot;#0E1117&quot;
+secondaryBackgroundColor = &quot;#1A1C23&quot;
+textColor = &quot;#FAFAFA&quot;
+font = &quot;sans serif&quot;
+
+[server]
+maxUploadSize = 200          # 200MB per file
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+</code></pre>
+<hr />
+<h2 id="12-evaluation-system">12. Evaluation System</h2>
+<p>The <a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/evaluate.py">evaluate.py</a> module runs automated benchmarks using 10 predefined test queries.</p>
+<h3 id="evaluation-pipeline">Evaluation Pipeline</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Function</th>
+<th>LLM Calls</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Load indexes</td>
+<td><code>IndexingAgent.load()</code></td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Retrieval</td>
+<td><code>measure_retrieval()</code></td>
+<td>0</td>
+<td>Recall@5, MRR (3 modes)</td>
+</tr>
+<tr>
+<td>3. Intent accuracy</td>
+<td><code>measure_intent()</code></td>
+<td>10</td>
+<td>LLM vs rule-based accuracy</td>
+</tr>
+<tr>
+<td>4. Full pipeline</td>
+<td><code>measure_pipeline()</code></td>
+<td>~9</td>
+<td>Faithfulness, citation precision, relevance, latency</td>
+</tr>
+<tr>
+<td>5. Clustering</td>
+<td><code>measure_silhouette()</code></td>
+<td>0</td>
+<td>Optimal k, silhouette score</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metrics-computed">Metrics Computed</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Description</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recall@5</strong></td>
+<td>Gold keyword hit rate in top-5 chunks</td>
+<td>Per retrieval mode (dense, BM25, hybrid)</td>
+</tr>
+<tr>
+<td><strong>MRR</strong></td>
+<td>Mean Reciprocal Rank</td>
+<td>Per retrieval mode</td>
+</tr>
+<tr>
+<td><strong>Intent Accuracy</strong></td>
+<td>Correct intent classification rate</td>
+<td>LLM classifier vs expected</td>
+</tr>
+<tr>
+<td><strong>Faithfulness</strong></td>
+<td>Claims supported by sources / total claims</td>
+<td>ValidationAgent output</td>
+</tr>
+<tr>
+<td><strong>Citation Precision</strong></td>
+<td>Correct inline citations / total citations</td>
+<td>LLM-as-judge (0.0–1.0)</td>
+</tr>
+<tr>
+<td><strong>Answer Relevance</strong></td>
+<td>How relevant the answer is to the query</td>
+<td>LLM-as-judge (1–5 scale)</td>
+</tr>
+<tr>
+<td><strong>Silhouette Score</strong></td>
+<td>Clustering quality metric</td>
+<td>scikit-learn</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Wall-clock time per query</td>
+<td>Timer</td>
+</tr>
+</tbody>
+</table>
+<p>Results saved to <code>data/evaluation_results.json</code>.</p>
+<hr />
+<h2 id="13-configuration-reference">13. Configuration Reference</h2>
+<h3 id="environment-variables-env">Environment Variables (<a href="file:///c:/Users/chand/Downloads/Major_Review2/Major_project/Major_project/.env">.env</a>)</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GROQ_API_KEY</code></td>
+<td>(required)</td>
+<td>Primary Groq API key</td>
+</tr>
+<tr>
+<td><code>GROQ_API_KEY_2</code></td>
+<td>""</td>
+<td>Fallback key 2</td>
+</tr>
+<tr>
+<td><code>GROQ_API_KEY_3</code></td>
+<td>""</td>
+<td>Fallback key 3</td>
+</tr>
+<tr>
+<td><code>GROQ_API_KEY_4</code></td>
+<td>""</td>
+<td>Fallback key 4</td>
+</tr>
+<tr>
+<td><code>EMBEDDING_MODEL</code></td>
+<td><code>all-MiniLM-L6-v2</code></td>
+<td>HuggingFace embedding model</td>
+</tr>
+<tr>
+<td><code>EMBEDDING_DIM</code></td>
+<td><code>384</code></td>
+<td>Embedding vector dimension</td>
+</tr>
+<tr>
+<td><code>LLM_MODEL</code></td>
+<td><code>openai/gpt-oss-120b</code></td>
+<td>Groq model for text generation</td>
+</tr>
+<tr>
+<td><code>LLM_FALLBACK_MODEL</code></td>
+<td><code>qwen/qwen3.8-27b</code></td>
+<td>Fallback Groq model</td>
+</tr>
+<tr>
+<td><code>LLM_TEMPERATURE</code></td>
+<td><code>0.3</code></td>
+<td>Sampling temperature</td>
+</tr>
+<tr>
+<td><code>LLM_MAX_TOKENS</code></td>
+<td><code>4096</code></td>
+<td>Max response tokens</td>
+</tr>
+<tr>
+<td><code>CHUNK_SIZE</code></td>
+<td><code>512</code></td>
+<td>Tokens per chunk</td>
+</tr>
+<tr>
+<td><code>CHUNK_OVERLAP</code></td>
+<td><code>64</code></td>
+<td>Overlap tokens between chunks</td>
+</tr>
+<tr>
+<td><code>RRF_K</code></td>
+<td><code>60</code></td>
+<td>RRF smoothing constant</td>
+</tr>
+<tr>
+<td><code>TOP_K</code></td>
+<td><code>5</code></td>
+<td>Chunks returned from search</td>
+</tr>
+</tbody>
+</table>
+<h3 id="session-state-keys">Session State Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>authenticated_user</code></td>
+<td>dict</td>
+<td>Logged-in user info</td>
+</tr>
+<tr>
+<td><code>session_initialized</code></td>
+<td>bool</td>
+<td>Prevents re-cleaning on rerun</td>
+</tr>
+<tr>
+<td><code>orchestrator</code></td>
+<td>Orchestrator</td>
+<td>Pipeline controller instance</td>
+</tr>
+<tr>
+<td><code>citation_registry</code></td>
+<td>CitationRegistry</td>
+<td>Document reference registry</td>
+</tr>
+<tr>
+<td><code>active_tab</code></td>
+<td>int (0-7)</td>
+<td>Current navigation tab</td>
+</tr>
+<tr>
+<td><code>trigger_ingest</code></td>
+<td>bool</td>
+<td>File processing trigger flag</td>
+</tr>
+<tr>
+<td><code>uploaded_files</code></td>
+<td>list</td>
+<td>Uploaded file objects</td>
+</tr>
+<tr>
+<td><code>docs_count</code></td>
+<td>int</td>
+<td>Number of processed documents</td>
+</tr>
+<tr>
+<td><code>chunks_count</code></td>
+<td>int</td>
+<td>Number of generated chunks</td>
+</tr>
+<tr>
+<td><code>entities_count</code></td>
+<td>int</td>
+<td>Number of extracted entities</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>list</td>
+<td>Chat conversation history</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-technology-stack">14. Technology Stack</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Technology</th>
+<th>Version</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UI Framework</strong></td>
+<td>Streamlit</td>
+<td>≥1.40.0</td>
+<td>Web application framework</td>
+</tr>
+<tr>
+<td><strong>Graph UI</strong></td>
+<td>streamlit-agraph</td>
+<td>≥0.0.45</td>
+<td>Interactive knowledge graph</td>
+</tr>
+<tr>
+<td><strong>PDF Extraction</strong></td>
+<td>PyMuPDF (fitz)</td>
+<td>≥1.24.0</td>
+<td>PDF → text parsing</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td>sentence-transformers</td>
+<td>≥3.0.0</td>
+<td>Semantic embedding (all-MiniLM-L6-v2)</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>faiss-cpu</td>
+<td>≥1.8.0</td>
+<td>Vector similarity search</td>
+</tr>
+<tr>
+<td><strong>Keyword Search</strong></td>
+<td>rank-bm25</td>
+<td>≥0.2.2</td>
+<td>BM25 Okapi ranking</td>
+</tr>
+<tr>
+<td><strong>LLM API</strong></td>
+<td>Groq SDK</td>
+<td>≥0.11.0</td>
+<td>LLaMA 3 / GPT-oss-120b inference</td>
+</tr>
+<tr>
+<td><strong>Knowledge Graph</strong></td>
+<td>NetworkX</td>
+<td>≥3.3</td>
+<td>Graph data structure + GraphML</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong></td>
+<td>Plotly</td>
+<td>≥5.24.0</td>
+<td>Interactive charts</td>
+</tr>
+<tr>
+<td><strong>Clustering</strong></td>
+<td>scikit-learn</td>
+<td>≥1.5.0</td>
+<td>K-Means, silhouette scoring</td>
+</tr>
+<tr>
+<td><strong>Dimensionality Reduction</strong></td>
+<td>umap-learn</td>
+<td>≥0.5.6</td>
+<td>2D cluster visualization</td>
+</tr>
+<tr>
+<td><strong>NLP</strong></td>
+<td>NLTK</td>
+<td>≥3.9.0</td>
+<td>Sentence tokenization</td>
+</tr>
+<tr>
+<td><strong>Data Models</strong></td>
+<td>Pydantic</td>
+<td>≥2.9.0</td>
+<td>Type-safe data classes</td>
+</tr>
+<tr>
+<td><strong>Config</strong></td>
+<td>pydantic-settings</td>
+<td>≥2.5.0</td>
+<td>.env file loading</td>
+</tr>
+<tr>
+<td><strong>Env Files</strong></td>
+<td>python-dotenv</td>
+<td>≥1.0.1</td>
+<td>Environment variable loading</td>
+</tr>
+<tr>
+<td><strong>Scientific Computing</strong></td>
+<td>NumPy</td>
+<td>≥1.26.0</td>
+<td>Array operations</td>
+</tr>
+<tr>
+<td><strong>Data Processing</strong></td>
+<td>Pandas</td>
+<td>≥2.2.0</td>
+<td>DataFrames for tables</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>SQLite3</td>
+<td>(stdlib)</td>
+<td>User accounts + activity logs</td>
+</tr>
+<tr>
+<td><strong>Password Hashing</strong></td>
+<td>bcrypt</td>
+<td>(implicit)</td>
+<td>Secure authentication</td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Python</td>
+<td>3.11</td>
+<td>Language runtime</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><em>Generated on 2026-11-23 for the MedRAG Healthcare Research Intelligence System</em></p>
+</blockquote>
+
+<div class="doc-footer">
+    Generated for the MedRAG Healthcare Research Intelligence System &mdash; November 2026
+</div>
+
+</body>
+</html>
